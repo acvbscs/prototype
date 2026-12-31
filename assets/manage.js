@@ -217,9 +217,9 @@ async function transfer(refs, copy) {
     put(index, ref.id ? 'folder' : 'file', structuredClone(item), a.to);
   }));
 }
-// Deleting only moves things to the trash, which the lead admin controls.
+// Deleting only moves things to the trash, which Master Control manages.
 async function remove(refs) {
-  if (!await ask(`Delete ${refs.length} item(s)?`, 'They disappear from the website. The lead admin can restore them.', [], 'Delete')) return;
+  if (!await ask(`Delete ${refs.length} item(s)?`, 'They disappear from the website. They can be restored from Master Control.', [], 'Delete')) return;
   await commit(`Delete ${refs.length} item(s)`, index => refs.forEach(ref => {
     const { item, list, parent } = find(ref, index);
     list.splice(list.indexOf(item), 1);
@@ -235,7 +235,7 @@ async function newFolder(at) {
   });
 }
 
-// ---- Lead admin panel ----
+// ---- Master Control ----
 let tab = 'Deleted';
 const restore = key => commit('Restore an item', index => {
   const t = index.trash.find(x => x.key === key);
@@ -254,7 +254,7 @@ async function purge(keys) {
 }
 const line = (title, note, ...actions) => el('div', { className: 'lead-row' }, el('span', { textContent: title }, el('small', { textContent: note })), ...actions);
 function lead(refresh) {
-  if (!active || !isLead) return [el('h1', { textContent: 'Lead admin only' }), el('p', { textContent: 'Sign in with the lead admin’s token to see this panel.' })];
+  if (!active || !isLead) return [el('h1', { textContent: 'Master Control is restricted' }), el('p', { textContent: 'Sign in with the main admin’s token to open it.' })];
   const body = el('div'), name = id => places().find(p => p[0] === id)?.[1] || 'a removed folder';
   if (tab === 'Deleted') {
     body.append(...[...data.trash].reverse().map(t => line(t.item.name || t.item.title, `${t.type}, from ${name(t.from)}, by ${t.by} on ${t.at}`,
@@ -273,7 +273,7 @@ function lead(refresh) {
     body.append(el('p', { textContent: 'Admins are GitHub accounts you invite as collaborators. Removing one there ends their access.' }),
       el('a', { className: 'solid', textContent: 'Manage admins on GitHub', href: `https://github.com/${CONFIG.owner}/${CONFIG.repo || 'prototype'}/settings/access`, target: '_blank', rel: 'noopener' }));
   }
-  return [el('h1', { textContent: 'Lead panel' }), el('div', { className: 'tabs' }, ...['Deleted', 'All files', 'Activity', 'Admins'].map(t =>
+  return [el('h1', { textContent: 'Master Control' }), el('div', { className: 'tabs' }, ...['Deleted', 'All files', 'Activity', 'Admins'].map(t =>
     button(t === 'Deleted' ? `Deleted (${data.trash.length})` : t, () => { tab = t; refresh(); }, t === tab ? 'on' : ''))), body];
 }
 

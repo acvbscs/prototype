@@ -212,7 +212,7 @@ function render() {
   const section = searching ? '' : !route ? 'home' : route === 'favorites' || route === 'archive' ? route : parts[0] === 'archive' ? 'archive' : 'semesters';
   document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.on === section));
   if (searching) results(q);
-  else if (route === 'lead') show(...(window.Manage?.lead(render) || []));
+  else if (route === 'master') show(...(window.Manage?.lead(render) || []));
   else if (!route) home(CONFIG.currentSemester);
   else if (route === 'favorites') page('Favorites', 'Saved on this device', list(everything().filter(i => favs.includes(i.id)), 'No favorites yet. Use the ⋮ menu to add one.'));
   else if (route === 'archive') page('Archive', 'Common files', list(archive(), 'The archive is empty.'));

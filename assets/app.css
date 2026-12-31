@@ -236,7 +236,7 @@ button.plain{min-height:44px;padding:0 16px;background:var(--e)}
 #dialog .bar .primary{background:var(--ink);color:var(--bg);font-weight:600}
 #menu{z-index:5}
 
-/* Lead admin panel */
+/* Master Control */
 .lead-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 14px;margin-bottom:4px;background:var(--row)}
 .lead-row>span{flex:1;min-width:200px;overflow-wrap:anywhere}
 .lead-row .plain,#main .plain{min-height:40px;padding:0 14px;background:var(--e)}
