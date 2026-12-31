@@ -254,7 +254,7 @@ async function purge(keys) {
 }
 const line = (title, note, ...actions) => el('div', { className: 'lead-row' }, el('span', { textContent: title }, el('small', { textContent: note })), ...actions);
 function lead(refresh) {
-  if (!active || !isLead) return [el('h1', { textContent: 'Master Control is restricted' }), el('p', { textContent: 'Sign in with the main admin’s token to open it.' })];
+  if (!active || !isLead) return [el('h1', { textContent: 'Master Control is restricted' }), el('p', { textContent: 'Sign in with a token that has the Administration permission to open it.' })];
   const body = el('div'), name = id => places().find(p => p[0] === id)?.[1] || 'a removed folder';
   if (tab === 'Deleted') {
     body.append(...[...data.trash].reverse().map(t => line(t.item.name || t.item.title, `${t.type}, from ${name(t.from)}, by ${t.by} on ${t.at}`,
@@ -270,8 +270,8 @@ function lead(refresh) {
     api(`/commits?per_page=30&sha=${BRANCH}`).then(list => body.replaceChildren(...list.map(c => line(c.commit.message.split('\n')[0],
       `${c.author?.login || c.commit.author.name}, ${new Date(c.commit.author.date).toLocaleString('en-GB')}`)))).catch(e => body.textContent = e.message);
   } else {
-    body.append(el('p', { textContent: 'Admins are GitHub accounts you invite as collaborators. Removing one there ends their access.' }),
-      el('a', { className: 'solid', textContent: 'Manage admins on GitHub', href: `https://github.com/${CONFIG.owner}/${CONFIG.repo || 'prototype'}/settings/access`, target: '_blank', rel: 'noopener' }));
+    body.append(el('p', { textContent: 'Make one fine-grained token per Normal Admin, named after them, with Contents: Read and write only. Delete that token to end their access.' }),
+      el('a', { className: 'solid', textContent: 'Manage tokens on GitHub', href: 'https://github.com/settings/personal-access-tokens', target: '_blank', rel: 'noopener' }));
   }
   return [el('h1', { textContent: 'Master Control' }), el('div', { className: 'tabs' }, ...['Deleted', 'All files', 'Activity', 'Admins'].map(t =>
     button(t === 'Deleted' ? `Deleted (${data.trash.length})` : t, () => { tab = t; refresh(); }, t === tab ? 'on' : ''))), body];
@@ -280,7 +280,7 @@ function lead(refresh) {
 // ---- Admin actions on the normal website ----
 let active = false, isLead = false, user = '';
 const forget = () => { try { sessionStorage.removeItem('bscs:token'); localStorage.removeItem('bscs:token'); } catch {} };
-const label = () => { $('adminlink').lastChild.textContent = active ? 'Sign out' : 'Admin'; $('leadlink').hidden = !(active && isLead); };
+const label = () => { $('adminlink').lastChild.textContent = active ? 'Sign out' : 'Admin'; $('leadlink').hidden = !(active && isLead); $('role').hidden = !active; $('role').textContent = isLead ? 'Master' : 'Admin'; };
 
 async function start() {
   token = read(sessionStorage) || read(localStorage);
@@ -290,9 +290,10 @@ async function start() {
     if (!repo.permissions || !repo.permissions.push) throw new Error('This token cannot change files.');
     BRANCH = CONFIG.branch || repo.default_branch;
     user = (await (await fetch('https://api.github.com/user', { headers: { Authorization: 'Bearer ' + token } })).json()).login || 'admin';
-    isLead = [CONFIG.owner, ...(CONFIG.leads || [])].some(n => n.toLowerCase() === user.toLowerCase());
+    // The role comes from the token itself: only one with the Administration permission may list autolinks.
+    isLead = await api('/autolinks').then(() => true, e => { if (e.status === 403 || e.status === 404) return false; throw e; });
     data = await loadIndex(await latest());
-    active = true; label(); Site.setData(data); say('Signed in as admin.');
+    active = true; label(); Site.setData(data); say(`Signed in as ${isLead ? 'Master' : 'Normal'} Admin.`);
   } catch (e) {
     if (e.status === 401 || /cannot change/.test(e.message)) forget();
     say('Admin sign-in failed. ' + e.message, true);
