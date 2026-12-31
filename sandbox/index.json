@@ -1,0 +1,1173 @@
+{
+ "semesters": {
+  "1": [
+   {
+    "code": "CCC-301",
+    "title": "Programming Fundamentals",
+    "folder": "ccc-301-programming-fundamentals",
+    "creditHours": "4(3-1)",
+    "files": [
+     {
+      "name": "Sample lecture 01.pdf",
+      "path": "sandbox/files/sample.pdf",
+      "size": 1365,
+      "added": "2026-12-10"
+     },
+     {
+      "name": "Sample lecture 02.pptx",
+      "path": "sandbox/files/sample.pptx",
+      "size": 28245,
+      "added": "2026-12-12"
+     },
+     {
+      "name": "Sample notes.docx",
+      "path": "sandbox/files/sample.docx",
+      "size": 36591,
+      "added": "2026-12-14"
+     },
+     {
+      "name": "Sample diagram.png",
+      "path": "sandbox/files/sample.png",
+      "size": 2959,
+      "added": "2026-12-15"
+     }
+    ]
+   },
+   {
+    "code": "CGE-301",
+    "title": "Applications of Information and Communication Technologies",
+    "folder": "cge-301-applications-of-information-and-communication-technologies",
+    "creditHours": "3(2-1)",
+    "files": [
+     {
+      "name": "Sample lecture 01.pdf",
+      "path": "sandbox/files/sample.pdf",
+      "size": 1365,
+      "added": "2026-12-11"
+     },
+     {
+      "name": "Sample lecture 02.pptx",
+      "path": "sandbox/files/sample.pptx",
+      "size": 28245,
+      "added": "2026-12-13"
+     },
+     {
+      "name": "Sample notes.docx",
+      "path": "sandbox/files/sample.docx",
+      "size": 36591,
+      "added": "2026-12-15"
+     },
+     {
+      "name": "Sample diagram.png",
+      "path": "sandbox/files/sample.png",
+      "size": 2959,
+      "added": "2026-12-16"
+     }
+    ]
+   },
+   {
+    "code": "ENG-321",
+    "title": "Functional English",
+    "folder": "eng-321-functional-english",
+    "creditHours": "3(3-0)",
+    "files": [
+     {
+      "name": "Sample lecture 01.pdf",
+      "path": "sandbox/files/sample.pdf",
+      "size": 1365,
+      "added": "2026-12-12"
+     },
+     {
+      "name": "Sample lecture 02.pptx",
+      "path": "sandbox/files/sample.pptx",
+      "size": 28245,
+      "added": "2026-12-14"
+     },
+     {
+      "name": "Sample notes.docx",
+      "path": "sandbox/files/sample.docx",
+      "size": 36591,
+      "added": "2026-12-16"
+     },
+     {
+      "name": "Sample diagram.png",
+      "path": "sandbox/files/sample.png",
+      "size": 2959,
+      "added": "2026-12-17"
+     }
+    ]
+   },
+   {
+    "code": "MTH-323",
+    "title": "Calculus and Analytic Geometry",
+    "folder": "mth-323-calculus-and-analytic-geometry",
+    "creditHours": "3(3-0)",
+    "files": [
+     {
+      "name": "Sample lecture 01.pdf",
+      "path": "sandbox/files/sample.pdf",
+      "size": 1365,
+      "added": "2026-12-13"
+     },
+     {
+      "name": "Sample lecture 02.pptx",
+      "path": "sandbox/files/sample.pptx",
+      "size": 28245,
+      "added": "2026-12-15"
+     },
+     {
+      "name": "Sample notes.docx",
+      "path": "sandbox/files/sample.docx",
+      "size": 36591,
+      "added": "2026-12-17"
+     },
+     {
+      "name": "Sample diagram.png",
+      "path": "sandbox/files/sample.png",
+      "size": 2959,
+      "added": "2026-12-18"
+     }
+    ]
+   },
+   {
+    "code": "PHY-321",
+    "title": "Applied Physics",
+    "folder": "phy-321-applied-physics",
+    "creditHours": "3(2-1)",
+    "files": [
+     {
+      "name": "Sample lecture 01.pdf",
+      "path": "sandbox/files/sample.pdf",
+      "size": 1365,
+      "added": "2026-12-14"
+     },
+     {
+      "name": "Sample lecture 02.pptx",
+      "path": "sandbox/files/sample.pptx",
+      "size": 28245,
+      "added": "2026-12-16"
+     },
+     {
+      "name": "Sample notes.docx",
+      "path": "sandbox/files/sample.docx",
+      "size": 36591,
+      "added": "2026-12-18"
+     },
+     {
+      "name": "Sample diagram.png",
+      "path": "sandbox/files/sample.png",
+      "size": 2959,
+      "added": "2026-12-19"
+     }
+    ]
+   },
+   {
+    "code": "ISL-321",
+    "title": "Islamic Studies",
+    "folder": "isl-321-islamic-studies",
+    "creditHours": "2(2-0)",
+    "files": [
+     {
+      "name": "Sample lecture 01.pdf",
+      "path": "sandbox/files/sample.pdf",
+      "size": 1365,
+      "added": "2026-12-15"
+     },
+     {
+      "name": "Sample lecture 02.pptx",
+      "path": "sandbox/files/sample.pptx",
+      "size": 28245,
+      "added": "2026-12-17"
+     },
+     {
+      "name": "Sample notes.docx",
+      "path": "sandbox/files/sample.docx",
+      "size": 36591,
+      "added": "2026-12-19"
+     },
+     {
+      "name": "Sample diagram.png",
+      "path": "sandbox/files/sample.png",
+      "size": 2959,
+      "added": "2026-12-20"
+     }
+    ]
+   },
+   {
+    "code": "ISL-322",
+    "title": "Ethics (for non-Muslim students)",
+    "folder": "isl-322-ethics-for-non-muslim-students",
+    "creditHours": "2(2-0)",
+    "files": [
+     {
+      "name": "Sample lecture 01.pdf",
+      "path": "sandbox/files/sample.pdf",
+      "size": 1365,
+      "added": "2026-12-16"
+     },
+     {
+      "name": "Sample lecture 02.pptx",
+      "path": "sandbox/files/sample.pptx",
+      "size": 28245,
+      "added": "2026-12-18"
+     },
+     {
+      "name": "Sample notes.docx",
+      "path": "sandbox/files/sample.docx",
+      "size": 36591,
+      "added": "2026-12-20"
+     },
+     {
+      "name": "Sample diagram.png",
+      "path": "sandbox/files/sample.png",
+      "size": 2959,
+      "added": "2026-12-21"
+     }
+    ]
+   },
+   {
+    "code": "THQ-I",
+    "title": "Teaching of the Holy Quran I",
+    "folder": "thq-i-teaching-of-the-holy-quran-i",
+    "creditHours": "1(1-0)",
+    "note": "non-credit",
+    "files": [
+     {
+      "name": "Sample lecture 01.pdf",
+      "path": "sandbox/files/sample.pdf",
+      "size": 1365,
+      "added": "2026-12-17"
+     },
+     {
+      "name": "Sample lecture 02.pptx",
+      "path": "sandbox/files/sample.pptx",
+      "size": 28245,
+      "added": "2026-12-19"
+     },
+     {
+      "name": "Sample notes.docx",
+      "path": "sandbox/files/sample.docx",
+      "size": 36591,
+      "added": "2026-12-21"
+     },
+     {
+      "name": "Sample diagram.png",
+      "path": "sandbox/files/sample.png",
+      "size": 2959,
+      "added": "2026-12-22"
+     }
+    ]
+   },
+   {
+    "code": "MTH-111",
+    "title": "Basic Mathematics I",
+    "folder": "mth-111-basic-mathematics-i",
+    "creditHours": "3(3-0)",
+    "note": "deficiency",
+    "files": [
+     {
+      "name": "Sample lecture 01.pdf",
+      "path": "sandbox/files/sample.pdf",
+      "size": 1365,
+      "added": "2026-12-18"
+     },
+     {
+      "name": "Sample lecture 02.pptx",
+      "path": "sandbox/files/sample.pptx",
+      "size": 28245,
+      "added": "2026-12-20"
+     },
+     {
+      "name": "Sample notes.docx",
+      "path": "sandbox/files/sample.docx",
+      "size": 36591,
+      "added": "2026-12-22"
+     },
+     {
+      "name": "Sample diagram.png",
+      "path": "sandbox/files/sample.png",
+      "size": 2959,
+      "added": "2026-12-23"
+     }
+    ]
+   }
+  ],
+  "2": [
+   {
+    "code": "CCC-302",
+    "title": "Object-Oriented Programming",
+    "folder": "ccc-302-object-oriented-programming",
+    "creditHours": "4(3-1)",
+    "files": [
+     {
+      "name": "Sample lecture 01.pdf",
+      "path": "sandbox/files/sample.pdf",
+      "size": 1365,
+      "added": "2026-12-10"
+     },
+     {
+      "name": "Sample lecture 02.pptx",
+      "path": "sandbox/files/sample.pptx",
+      "size": 28245,
+      "added": "2026-12-12"
+     },
+     {
+      "name": "Sample notes.docx",
+      "path": "sandbox/files/sample.docx",
+      "size": 36591,
+      "added": "2026-12-14"
+     },
+     {
+      "name": "Sample diagram.png",
+      "path": "sandbox/files/sample.png",
+      "size": 2959,
+      "added": "2026-12-15"
+     }
+    ]
+   },
+   {
+    "code": "CCC-304",
+    "title": "Database Systems",
+    "folder": "ccc-304-database-systems",
+    "creditHours": "4(3-1)",
+    "files": [
+     {
+      "name": "Sample lecture 01.pdf",
+      "path": "sandbox/files/sample.pdf",
+      "size": 1365,
+      "added": "2026-12-11"
+     },
+     {
+      "name": "Sample lecture 02.pptx",
+      "path": "sandbox/files/sample.pptx",
+      "size": 28245,
+      "added": "2026-12-13"
+     },
+     {
+      "name": "Sample notes.docx",
+      "path": "sandbox/files/sample.docx",
+      "size": 36591,
+      "added": "2026-12-15"
+     },
+     {
+      "name": "Sample diagram.png",
+      "path": "sandbox/files/sample.png",
+      "size": 2959,
+      "added": "2026-12-16"
+     }
+    ]
+   },
+   {
+    "code": "CCC-306",
+    "title": "Digital Logic Design",
+    "folder": "ccc-306-digital-logic-design",
+    "creditHours": "3(2-1)",
+    "files": [
+     {
+      "name": "Sample lecture 01.pdf",
+      "path": "sandbox/files/sample.pdf",
+      "size": 1365,
+      "added": "2026-12-12"
+     },
+     {
+      "name": "Sample lecture 02.pptx",
+      "path": "sandbox/files/sample.pptx",
+      "size": 28245,
+      "added": "2026-12-14"
+     },
+     {
+      "name": "Sample notes.docx",
+      "path": "sandbox/files/sample.docx",
+      "size": 36591,
+      "added": "2026-12-16"
+     },
+     {
+      "name": "Sample diagram.png",
+      "path": "sandbox/files/sample.png",
+      "size": 2959,
+      "added": "2026-12-17"
+     }
+    ]
+   },
+   {
+    "code": "ENG-322",
+    "title": "Expository Writing",
+    "folder": "eng-322-expository-writing",
+    "creditHours": "3(3-0)",
+    "files": [
+     {
+      "name": "Sample lecture 01.pdf",
+      "path": "sandbox/files/sample.pdf",
+      "size": 1365,
+      "added": "2026-12-13"
+     },
+     {
+      "name": "Sample lecture 02.pptx",
+      "path": "sandbox/files/sample.pptx",
+      "size": 28245,
+      "added": "2026-12-15"
+     },
+     {
+      "name": "Sample notes.docx",
+      "path": "sandbox/files/sample.docx",
+      "size": 36591,
+      "added": "2026-12-17"
+     },
+     {
+      "name": "Sample diagram.png",
+      "path": "sandbox/files/sample.png",
+      "size": 2959,
+      "added": "2026-12-18"
+     }
+    ]
+   },
+   {
+    "code": "MTH-324",
+    "title": "Multivariable Calculus",
+    "folder": "mth-324-multivariable-calculus",
+    "creditHours": "3(3-0)",
+    "files": [
+     {
+      "name": "Sample lecture 01.pdf",
+      "path": "sandbox/files/sample.pdf",
+      "size": 1365,
+      "added": "2026-12-14"
+     },
+     {
+      "name": "Sample lecture 02.pptx",
+      "path": "sandbox/files/sample.pptx",
+      "size": 28245,
+      "added": "2026-12-16"
+     },
+     {
+      "name": "Sample notes.docx",
+      "path": "sandbox/files/sample.docx",
+      "size": 36591,
+      "added": "2026-12-18"
+     },
+     {
+      "name": "Sample diagram.png",
+      "path": "sandbox/files/sample.png",
+      "size": 2959,
+      "added": "2026-12-19"
+     }
+    ]
+   },
+   {
+    "code": "PST-321",
+    "title": "Pakistan Studies",
+    "folder": "pst-321-pakistan-studies",
+    "creditHours": "2(2-0)",
+    "files": [
+     {
+      "name": "Sample lecture 01.pdf",
+      "path": "sandbox/files/sample.pdf",
+      "size": 1365,
+      "added": "2026-12-15"
+     },
+     {
+      "name": "Sample lecture 02.pptx",
+      "path": "sandbox/files/sample.pptx",
+      "size": 28245,
+      "added": "2026-12-17"
+     },
+     {
+      "name": "Sample notes.docx",
+      "path": "sandbox/files/sample.docx",
+      "size": 36591,
+      "added": "2026-12-19"
+     },
+     {
+      "name": "Sample diagram.png",
+      "path": "sandbox/files/sample.png",
+      "size": 2959,
+      "added": "2026-12-20"
+     }
+    ]
+   },
+   {
+    "code": "MTH-112",
+    "title": "Basic Mathematics II",
+    "folder": "mth-112-basic-mathematics-ii",
+    "creditHours": "3(3-0)",
+    "note": "deficiency",
+    "files": [
+     {
+      "name": "Sample lecture 01.pdf",
+      "path": "sandbox/files/sample.pdf",
+      "size": 1365,
+      "added": "2026-12-16"
+     },
+     {
+      "name": "Sample lecture 02.pptx",
+      "path": "sandbox/files/sample.pptx",
+      "size": 28245,
+      "added": "2026-12-18"
+     },
+     {
+      "name": "Sample notes.docx",
+      "path": "sandbox/files/sample.docx",
+      "size": 36591,
+      "added": "2026-12-20"
+     },
+     {
+      "name": "Sample diagram.png",
+      "path": "sandbox/files/sample.png",
+      "size": 2959,
+      "added": "2026-12-21"
+     }
+    ]
+   }
+  ],
+  "3": [
+   {
+    "code": "CCC-401",
+    "title": "Data Structures",
+    "folder": "ccc-401-data-structures",
+    "creditHours": "4(3-1)",
+    "files": [
+     {
+      "name": "Sample lecture 01.pdf",
+      "path": "sandbox/files/sample.pdf",
+      "size": 1365,
+      "added": "2026-12-10"
+     },
+     {
+      "name": "Sample lecture 02.pptx",
+      "path": "sandbox/files/sample.pptx",
+      "size": 28245,
+      "added": "2026-12-12"
+     },
+     {
+      "name": "Sample notes.docx",
+      "path": "sandbox/files/sample.docx",
+      "size": 36591,
+      "added": "2026-12-14"
+     },
+     {
+      "name": "Sample diagram.png",
+      "path": "sandbox/files/sample.png",
+      "size": 2959,
+      "added": "2026-12-15"
+     }
+    ]
+   },
+   {
+    "code": "CCC-407",
+    "title": "Computer Networks",
+    "folder": "ccc-407-computer-networks",
+    "creditHours": "3(2-1)",
+    "files": [
+     {
+      "name": "Sample lecture 01.pdf",
+      "path": "sandbox/files/sample.pdf",
+      "size": 1365,
+      "added": "2026-12-11"
+     },
+     {
+      "name": "Sample lecture 02.pptx",
+      "path": "sandbox/files/sample.pptx",
+      "size": 28245,
+      "added": "2026-12-13"
+     },
+     {
+      "name": "Sample notes.docx",
+      "path": "sandbox/files/sample.docx",
+      "size": 36591,
+      "added": "2026-12-15"
+     },
+     {
+      "name": "Sample diagram.png",
+      "path": "sandbox/files/sample.png",
+      "size": 2959,
+      "added": "2026-12-16"
+     }
+    ]
+   },
+   {
+    "code": "QTR-422",
+    "title": "Discrete Structures",
+    "folder": "qtr-422-discrete-structures",
+    "creditHours": "3(3-0)",
+    "files": [
+     {
+      "name": "Sample lecture 01.pdf",
+      "path": "sandbox/files/sample.pdf",
+      "size": 1365,
+      "added": "2026-12-12"
+     },
+     {
+      "name": "Sample lecture 02.pptx",
+      "path": "sandbox/files/sample.pptx",
+      "size": 28245,
+      "added": "2026-12-14"
+     },
+     {
+      "name": "Sample notes.docx",
+      "path": "sandbox/files/sample.docx",
+      "size": 36591,
+      "added": "2026-12-16"
+     },
+     {
+      "name": "Sample diagram.png",
+      "path": "sandbox/files/sample.png",
+      "size": 2959,
+      "added": "2026-12-17"
+     }
+    ]
+   },
+   {
+    "code": "STA-328",
+    "title": "Probability and Statistics",
+    "folder": "sta-328-probability-and-statistics",
+    "creditHours": "3(3-0)",
+    "files": [
+     {
+      "name": "Sample lecture 01.pdf",
+      "path": "sandbox/files/sample.pdf",
+      "size": 1365,
+      "added": "2026-12-13"
+     },
+     {
+      "name": "Sample lecture 02.pptx",
+      "path": "sandbox/files/sample.pptx",
+      "size": 28245,
+      "added": "2026-12-15"
+     },
+     {
+      "name": "Sample notes.docx",
+      "path": "sandbox/files/sample.docx",
+      "size": 36591,
+      "added": "2026-12-17"
+     },
+     {
+      "name": "Sample diagram.png",
+      "path": "sandbox/files/sample.png",
+      "size": 2959,
+      "added": "2026-12-18"
+     }
+    ]
+   },
+   {
+    "code": "ICP-321",
+    "title": "Ideology and Constitution of Pakistan",
+    "folder": "icp-321-ideology-and-constitution-of-pakistan",
+    "creditHours": "2(2-0)",
+    "files": [
+     {
+      "name": "Sample lecture 01.pdf",
+      "path": "sandbox/files/sample.pdf",
+      "size": 1365,
+      "added": "2026-12-14"
+     },
+     {
+      "name": "Sample lecture 02.pptx",
+      "path": "sandbox/files/sample.pptx",
+      "size": 28245,
+      "added": "2026-12-16"
+     },
+     {
+      "name": "Sample notes.docx",
+      "path": "sandbox/files/sample.docx",
+      "size": 36591,
+      "added": "2026-12-18"
+     },
+     {
+      "name": "Sample diagram.png",
+      "path": "sandbox/files/sample.png",
+      "size": 2959,
+      "added": "2026-12-19"
+     }
+    ]
+   },
+   {
+    "code": "BAM-601",
+    "title": "Entrepreneurship",
+    "folder": "bam-601-entrepreneurship",
+    "creditHours": "2(2-0)",
+    "files": [
+     {
+      "name": "Sample lecture 01.pdf",
+      "path": "sandbox/files/sample.pdf",
+      "size": 1365,
+      "added": "2026-12-15"
+     },
+     {
+      "name": "Sample lecture 02.pptx",
+      "path": "sandbox/files/sample.pptx",
+      "size": 28245,
+      "added": "2026-12-17"
+     },
+     {
+      "name": "Sample notes.docx",
+      "path": "sandbox/files/sample.docx",
+      "size": 36591,
+      "added": "2026-12-19"
+     },
+     {
+      "name": "Sample diagram.png",
+      "path": "sandbox/files/sample.png",
+      "size": 2959,
+      "added": "2026-12-20"
+     }
+    ]
+   },
+   {
+    "code": "THQ-II",
+    "title": "Teaching of the Holy Quran II",
+    "folder": "thq-ii-teaching-of-the-holy-quran-ii",
+    "creditHours": "1(1-0)",
+    "note": "non-credit",
+    "files": [
+     {
+      "name": "Sample lecture 01.pdf",
+      "path": "sandbox/files/sample.pdf",
+      "size": 1365,
+      "added": "2026-12-16"
+     },
+     {
+      "name": "Sample lecture 02.pptx",
+      "path": "sandbox/files/sample.pptx",
+      "size": 28245,
+      "added": "2026-12-18"
+     },
+     {
+      "name": "Sample notes.docx",
+      "path": "sandbox/files/sample.docx",
+      "size": 36591,
+      "added": "2026-12-20"
+     },
+     {
+      "name": "Sample diagram.png",
+      "path": "sandbox/files/sample.png",
+      "size": 2959,
+      "added": "2026-12-21"
+     }
+    ]
+   }
+  ],
+  "4": [
+   {
+    "code": "CCC-402",
+    "title": "Computer Organization and Assembly Language",
+    "folder": "ccc-402-computer-organization-and-assembly-language",
+    "creditHours": "3(2-1)",
+    "files": [
+     {
+      "name": "Sample lecture 01.pdf",
+      "path": "sandbox/files/sample.pdf",
+      "size": 1365,
+      "added": "2026-12-10"
+     },
+     {
+      "name": "Sample lecture 02.pptx",
+      "path": "sandbox/files/sample.pptx",
+      "size": 28245,
+      "added": "2026-12-12"
+     },
+     {
+      "name": "Sample notes.docx",
+      "path": "sandbox/files/sample.docx",
+      "size": 36591,
+      "added": "2026-12-14"
+     },
+     {
+      "name": "Sample diagram.png",
+      "path": "sandbox/files/sample.png",
+      "size": 2959,
+      "added": "2026-12-15"
+     }
+    ]
+   },
+   {
+    "code": "CCC-403",
+    "title": "Information Security",
+    "folder": "ccc-403-information-security",
+    "creditHours": "3(2-1)",
+    "files": [
+     {
+      "name": "Sample lecture 01.pdf",
+      "path": "sandbox/files/sample.pdf",
+      "size": 1365,
+      "added": "2026-12-11"
+     },
+     {
+      "name": "Sample lecture 02.pptx",
+      "path": "sandbox/files/sample.pptx",
+      "size": 28245,
+      "added": "2026-12-13"
+     },
+     {
+      "name": "Sample notes.docx",
+      "path": "sandbox/files/sample.docx",
+      "size": 36591,
+      "added": "2026-12-15"
+     },
+     {
+      "name": "Sample diagram.png",
+      "path": "sandbox/files/sample.png",
+      "size": 2959,
+      "added": "2026-12-16"
+     }
+    ]
+   },
+   {
+    "code": "CCC-409",
+    "title": "Software Engineering",
+    "folder": "ccc-409-software-engineering",
+    "creditHours": "3(3-0)",
+    "files": [
+     {
+      "name": "Sample lecture 01.pdf",
+      "path": "sandbox/files/sample.pdf",
+      "size": 1365,
+      "added": "2026-12-12"
+     },
+     {
+      "name": "Sample lecture 02.pptx",
+      "path": "sandbox/files/sample.pptx",
+      "size": 28245,
+      "added": "2026-12-14"
+     },
+     {
+      "name": "Sample notes.docx",
+      "path": "sandbox/files/sample.docx",
+      "size": 36591,
+      "added": "2026-12-16"
+     },
+     {
+      "name": "Sample diagram.png",
+      "path": "sandbox/files/sample.png",
+      "size": 2959,
+      "added": "2026-12-17"
+     }
+    ]
+   },
+   {
+    "code": "MTH-424",
+    "title": "Linear Algebra",
+    "folder": "mth-424-linear-algebra",
+    "creditHours": "3(3-0)",
+    "files": [
+     {
+      "name": "Sample lecture 01.pdf",
+      "path": "sandbox/files/sample.pdf",
+      "size": 1365,
+      "added": "2026-12-13"
+     },
+     {
+      "name": "Sample lecture 02.pptx",
+      "path": "sandbox/files/sample.pptx",
+      "size": 28245,
+      "added": "2026-12-15"
+     },
+     {
+      "name": "Sample notes.docx",
+      "path": "sandbox/files/sample.docx",
+      "size": 36591,
+      "added": "2026-12-17"
+     },
+     {
+      "name": "Sample diagram.png",
+      "path": "sandbox/files/sample.png",
+      "size": 2959,
+      "added": "2026-12-18"
+     }
+    ]
+   },
+   {
+    "code": "ENG-422",
+    "title": "Technical and Business Writing",
+    "folder": "eng-422-technical-and-business-writing",
+    "creditHours": "3(3-0)",
+    "files": [
+     {
+      "name": "Sample lecture 01.pdf",
+      "path": "sandbox/files/sample.pdf",
+      "size": 1365,
+      "added": "2026-12-14"
+     },
+     {
+      "name": "Sample lecture 02.pptx",
+      "path": "sandbox/files/sample.pptx",
+      "size": 28245,
+      "added": "2026-12-16"
+     },
+     {
+      "name": "Sample notes.docx",
+      "path": "sandbox/files/sample.docx",
+      "size": 36591,
+      "added": "2026-12-18"
+     },
+     {
+      "name": "Sample diagram.png",
+      "path": "sandbox/files/sample.png",
+      "size": 2959,
+      "added": "2026-12-19"
+     }
+    ]
+   },
+   {
+    "code": "BAM-301",
+    "title": "Introduction to Management",
+    "folder": "bam-301-introduction-to-management",
+    "creditHours": "2(2-0)",
+    "files": [
+     {
+      "name": "Sample lecture 01.pdf",
+      "path": "sandbox/files/sample.pdf",
+      "size": 1365,
+      "added": "2026-12-15"
+     },
+     {
+      "name": "Sample lecture 02.pptx",
+      "path": "sandbox/files/sample.pptx",
+      "size": 28245,
+      "added": "2026-12-17"
+     },
+     {
+      "name": "Sample notes.docx",
+      "path": "sandbox/files/sample.docx",
+      "size": 36591,
+      "added": "2026-12-19"
+     },
+     {
+      "name": "Sample diagram.png",
+      "path": "sandbox/files/sample.png",
+      "size": 2959,
+      "added": "2026-12-20"
+     }
+    ]
+   },
+   {
+    "code": "CCE-421",
+    "title": "Civics and Community Engagement",
+    "folder": "cce-421-civics-and-community-engagement",
+    "creditHours": "2(2-0)",
+    "files": [
+     {
+      "name": "Sample lecture 01.pdf",
+      "path": "sandbox/files/sample.pdf",
+      "size": 1365,
+      "added": "2026-12-16"
+     },
+     {
+      "name": "Sample lecture 02.pptx",
+      "path": "sandbox/files/sample.pptx",
+      "size": 28245,
+      "added": "2026-12-18"
+     },
+     {
+      "name": "Sample notes.docx",
+      "path": "sandbox/files/sample.docx",
+      "size": 36591,
+      "added": "2026-12-20"
+     },
+     {
+      "name": "Sample diagram.png",
+      "path": "sandbox/files/sample.png",
+      "size": 2959,
+      "added": "2026-12-21"
+     }
+    ]
+   }
+  ],
+  "5": [
+   {
+    "code": "CCC-501",
+    "title": "Operating Systems",
+    "folder": "ccc-501-operating-systems",
+    "creditHours": "3(2-1)",
+    "files": []
+   },
+   {
+    "code": "CCC-601",
+    "title": "Analysis of Algorithms",
+    "folder": "ccc-601-analysis-of-algorithms",
+    "creditHours": "3(3-0)",
+    "files": []
+   },
+   {
+    "code": "CSI-417",
+    "title": "Advanced Database Management Systems",
+    "folder": "csi-417-advanced-database-management-systems",
+    "creditHours": "3(2-1)",
+    "files": []
+   },
+   {
+    "code": "CSI-503",
+    "title": "Theory of Automata",
+    "folder": "csi-503-theory-of-automata",
+    "creditHours": "3(3-0)",
+    "files": []
+   },
+   {
+    "code": "CSI-513",
+    "title": "Mobile Application Development",
+    "folder": "csi-513-mobile-application-development",
+    "creditHours": "3(2-1)",
+    "files": []
+   },
+   {
+    "code": "CSI-517",
+    "title": "Advanced Programming",
+    "folder": "csi-517-advanced-programming",
+    "creditHours": "3(2-1)",
+    "files": []
+   },
+   {
+    "code": "THQ-III",
+    "title": "Teaching of the Holy Quran III",
+    "folder": "thq-iii-teaching-of-the-holy-quran-iii",
+    "creditHours": "1(1-0)",
+    "note": "non-credit",
+    "files": []
+   }
+  ],
+  "6": [
+   {
+    "code": "CCC-405",
+    "title": "Artificial Intelligence",
+    "folder": "ccc-405-artificial-intelligence",
+    "creditHours": "3(2-1)",
+    "files": []
+   },
+   {
+    "code": "CSI-504",
+    "title": "Parallel and Distributed Computing",
+    "folder": "csi-504-parallel-and-distributed-computing",
+    "creditHours": "3(2-1)",
+    "files": []
+   },
+   {
+    "code": "CSI-506",
+    "title": "Computer Architecture",
+    "folder": "csi-506-computer-architecture",
+    "creditHours": "3(2-1)",
+    "files": []
+   },
+   {
+    "code": "CSI-510",
+    "title": "Compiler Construction",
+    "folder": "csi-510-compiler-construction",
+    "creditHours": "3(2-1)",
+    "files": []
+   },
+   {
+    "code": "CSI-512",
+    "title": "Web Engineering",
+    "folder": "csi-512-web-engineering",
+    "creditHours": "3(2-1)",
+    "files": []
+   },
+   {
+    "code": "CSI-516",
+    "title": "Software Testing",
+    "folder": "csi-516-software-testing",
+    "creditHours": "3(3-0)",
+    "files": []
+   }
+  ],
+  "7": [
+   {
+    "code": "CSI-603",
+    "title": "Introduction to Data Science",
+    "folder": "csi-603-introduction-to-data-science",
+    "creditHours": "3(2-1)",
+    "files": []
+   },
+   {
+    "code": "CSI-607",
+    "title": "Digital Image Processing",
+    "folder": "csi-607-digital-image-processing",
+    "creditHours": "3(2-1)",
+    "files": []
+   },
+   {
+    "code": "CSI-609",
+    "title": "Cloud Computing",
+    "folder": "csi-609-cloud-computing",
+    "creditHours": "3(2-1)",
+    "files": []
+   },
+   {
+    "code": "CSI-611",
+    "title": "Human–Computer Interaction and Computer Graphics",
+    "folder": "csi-611-human-computer-interaction-and-computer-graphics",
+    "creditHours": "3(2-1)",
+    "files": []
+   },
+   {
+    "code": "CCC-631",
+    "title": "Final Year Project I",
+    "folder": "ccc-631-final-year-project-i",
+    "creditHours": "2(0-2)",
+    "files": []
+   },
+   {
+    "code": "INT-631",
+    "title": "Internship",
+    "folder": "int-631-internship",
+    "creditHours": "3(0-3)",
+    "files": []
+   },
+   {
+    "code": "THQ-IV",
+    "title": "Teaching of the Holy Quran IV",
+    "folder": "thq-iv-teaching-of-the-holy-quran-iv",
+    "creditHours": "1(1-0)",
+    "note": "non-credit",
+    "files": []
+   }
+  ],
+  "8": [
+   {
+    "code": "CSI-606",
+    "title": "Professional Practices",
+    "folder": "csi-606-professional-practices",
+    "creditHours": "2(2-0)",
+    "files": []
+   },
+   {
+    "code": "CCC-632",
+    "title": "Final Year Project II",
+    "folder": "ccc-632-final-year-project-ii",
+    "creditHours": "4(0-4)",
+    "files": []
+   },
+   {
+    "code": "ESC-614",
+    "title": "Marketing and Social Media in the Digital World",
+    "folder": "esc-614-marketing-and-social-media-in-the-digital-world",
+    "creditHours": "3(3-0)",
+    "files": []
+   }
+  ]
+ },
+ "archive": [
+  {
+   "title": "Current",
+   "folder": "general",
+   "files": [
+    {
+     "name": "Sample degree roadmap.pdf",
+     "path": "sandbox/files/sample.pdf",
+     "size": 1365,
+     "added": "2026-12-01"
+    }
+   ]
+  },
+  {
+   "title": "Older versions",
+   "folder": "older",
+   "files": [
+    {
+     "name": "Sample class schedule, old.docx",
+     "path": "sandbox/files/sample.docx",
+     "size": 36591,
+     "added": "2026-09-01"
+    }
+   ]
+  }
+ ]
+}
