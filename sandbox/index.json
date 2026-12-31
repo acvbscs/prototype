@@ -904,6 +904,12 @@
       "path": "sandbox/files/sample.png",
       "size": 2959,
       "added": "2026-12-19"
+     },
+     {
+      "name": "CLASS SCHEDULE.png",
+      "path": "sandbox/content/semester-4/eng-422-technical-and-business-writing/CLASS SCHEDULE.png",
+      "size": 291563,
+      "added": "2026-12-31"
      }
     ]
    },
@@ -1155,7 +1161,8 @@
      "size": 1365,
      "added": "2026-12-01"
     }
-   ]
+   ],
+   "code": ""
   },
   {
    "title": "Older versions",
@@ -1167,7 +1174,10 @@
      "size": 36591,
      "added": "2026-09-01"
     }
-   ]
+   ],
+   "code": ""
   }
- ]
+ ],
+ "trash": [],
+ "rev": 1798719017503
 }
