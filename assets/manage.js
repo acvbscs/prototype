@@ -197,8 +197,13 @@ function put(index, type, item, to) {
 }
 async function rename(ref) {
   const old = ref.id ? folder(ref.id).node.title : ref.name;
-  const a = await ask('Rename', ref.id ? '' : 'Keep the ending, such as .pdf, so it still opens.', [{ key: 'name', label: 'New name', value: old }], 'Save');
-  if (!a || !a.name || a.name === old) return;
+  // Only the name is edited; the file keeps its extension so it still opens.
+  const ext = !ref.id && old.lastIndexOf('.') > 0 ? old.slice(old.lastIndexOf('.')) : '';
+  const shown = old.slice(0, old.length - ext.length);
+  const a = await ask('Rename', ext ? `The type stays ${ext.slice(1).toUpperCase()}.` : '', [{ key: 'name', label: 'New name', value: shown }], 'Save');
+  if (!a || !a.name) return;
+  if (ext && !a.name.toLowerCase().endsWith(ext.toLowerCase())) a.name += ext;
+  if (a.name === old) return;
   await commit('Rename ' + old, index => {
     const { item, list } = find(ref, index), others = list.filter(x => x !== item);
     if (!ref.id) item.name = freeName(clean(a.name), others);
@@ -252,16 +257,16 @@ async function purge(keys) {
   if (a?.word !== 'DELETE') return a && say('Nothing deleted: the word did not match.');
   await commit('Delete for good', index => { index.trash = index.trash.filter(t => !keys.includes(t.key)); });
 }
-const line = (title, note, ...actions) => el('div', { className: 'lead-row' }, el('span', { textContent: title }, el('small', { textContent: note })), ...actions);
+const line = (title, note, ...actions) => el('div', { className: 'lead-row' }, el('span', {}, ...[title].flat(), el('small', { textContent: note })), ...actions);
 function lead(refresh) {
   if (!active || !isLead) return [el('h1', { textContent: 'Master Control is restricted' }), el('p', { textContent: 'Sign in with a token that has the Administration permission to open it.' })];
   const body = el('div'), name = id => places().find(p => p[0] === id)?.[1] || 'a removed folder';
   if (tab === 'Deleted') {
-    body.append(...[...data.trash].reverse().map(t => line(t.item.name || t.item.title, `${t.type}, from ${name(t.from)}, by ${t.by} on ${t.at}`,
+    body.append(...[...data.trash].reverse().map(t => line(t.item.name ? fileLabel(t.item.name) : t.item.title, `${t.type}, from ${name(t.from)}, by ${t.by} on ${t.at}`,
       button('Restore', () => restore(t.key), 'plain'), button('Delete for good', () => purge([t.key]), 'plain'))));
     body.append(data.trash.length ? button('Empty trash', () => purge(data.trash.map(t => t.key)), 'plain') : el('p', { textContent: 'The trash is empty.' }));
   } else if (tab === 'All files') {
-    const rows = folders().flatMap(f => f.files.map(x => line(x.name, f.label,
+    const rows = folders().flatMap(f => f.files.map(x => line(fileLabel(x.name), f.label,
       el('a', { className: 'link', href: `#${f.id}/${encodeURIComponent(x.name)}`, textContent: 'Open' }), button('Delete', () => remove([{ dir: f.id, name: x.name }]), 'plain'))));
     const filter = el('input', { type: 'search', placeholder: 'Filter files', className: 'lead-filter', oninput: () => rows.forEach(r => r.hidden = !r.textContent.toLowerCase().includes(filter.value.toLowerCase())) });
     body.append(filter, ...rows);
