@@ -8,8 +8,8 @@
 <title>BS Computer Science 2025–2029 · Aspire Group of Colleges, Vehari</title>
 <link rel="icon" href="assets/logo.svg">
 <link rel="apple-touch-icon" href="assets/logo-square.png">
-<script src="assets/theme.js?v=42"></script>
-<link rel="stylesheet" href="assets/app.css?v=42">
+<script src="assets/theme.js?v=43"></script>
+<link rel="stylesheet" href="assets/app.css?v=44">
 </head>
 <body>
 <header>
@@ -18,10 +18,14 @@
   <button id="burger" aria-label="Show menu" aria-expanded="false">☰</button>
   <nav id="nav" aria-label="Sections">
     <a href="#" data-on="home">Home</a><a href="#semesters" data-on="semesters">Semesters</a><a href="#favorites" data-on="favorites">Favorites</a><a href="#archive" data-on="archive">Archive</a>
-    <a href="#master" id="leadlink" hidden>Master Control</a>
-    <button id="find">Search</button>
-  <a href="#signin" id="adminlink"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21c1-8 15-8 16 0"/></svg>Admin</a>
-    <button type="button" class="themebtn"><svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10z"/></svg><svg class="sun" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><span></span></button>
+    <button id="find"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l5 5"/></svg><span>Search</span></button>
+    <button type="button" id="accountbtn" aria-label="Account and settings" aria-expanded="false" aria-controls="account"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21c1-8 15-8 16 0"/></svg></button>
+    <div id="account">
+      <small id="account-role" hidden></small>
+      <a href="#master" id="leadlink" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16M9 4v4M15 10v4M8 16v4"/></svg>Master Control</a>
+      <button type="button" class="themebtn"><svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10z"/></svg><svg class="sun" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><span></span></button>
+      <a href="#signin" id="adminlink"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21c1-8 15-8 16 0"/></svg>Admin sign in</a>
+    </div>
   </nav>
   <div id="searchbar" role="search" hidden>
     <input id="search" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="File, course or code" aria-label="Search all files">
@@ -46,9 +50,9 @@
 <div id="status" role="status" hidden></div>
 <dialog id="dialog"></dialog>
 <script src="config.js"></script>
-<script src="assets/structure.js?v=42"></script>
-<script src="assets/manage.js?v=42"></script>
-<script src="assets/signin.js?v=42"></script>
-<script src="assets/app.js?v=42"></script>
+<script src="assets/structure.js?v=43"></script>
+<script src="assets/manage.js?v=43"></script>
+<script src="assets/signin.js?v=43"></script>
+<script src="assets/app.js?v=43"></script>
 </body>
 </html>

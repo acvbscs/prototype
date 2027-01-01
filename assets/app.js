@@ -210,7 +210,7 @@ function render() {
   const key = (searching ? 'search' : route) + '|' + view;
   if (key !== shownPage) { shownPage = key; if (arriving) { arriving = false; queueMicrotask(arrive); } else enter($('main')); }
   const section = searching ? '' : !route ? 'home' : route === 'favorites' || route === 'archive' ? route : parts[0] === 'archive' ? 'archive' : 'semesters';
-  document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.on === section));
+  document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.on === section && route !== 'master'));
   if (searching) results(q);
   else if (route === 'master') show(...(window.Manage?.lead(render) || []));
   else if (!route) home(CONFIG.currentSemester);
@@ -237,6 +237,11 @@ function render() {
 }
 
 const openNav = v => { $('nav').classList.toggle('open', v); $('burger').setAttribute('aria-expanded', v); };
+// Laptop account menu. On phones the same entries are part of the ☰ menu.
+const openAccount = v => { $('account').classList.toggle('open', v); $('accountbtn').setAttribute('aria-expanded', v); };
+$('accountbtn').onclick = () => openAccount(!$('account').classList.contains('open'));
+addEventListener('click', e => { if (!e.target.closest('#accountbtn, .themebtn')) openAccount(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape') openAccount(false); });
 $('burger').onclick = () => openNav(!$('nav').classList.contains('open'));
 // Search has its own address (#search/words), so Back returns to the results and then to the page before.
 const touch = () => matchMedia('(pointer: coarse)').matches;

@@ -280,7 +280,7 @@ function lead(refresh) {
 // ---- Admin actions on the normal website ----
 let active = false, isLead = false, user = '';
 const forget = () => { try { sessionStorage.removeItem('bscs:token'); localStorage.removeItem('bscs:token'); } catch {} };
-const label = () => { $('adminlink').lastChild.textContent = active ? 'Sign out' : 'Admin'; $('leadlink').hidden = !(active && isLead); $('role').hidden = !active; $('role').textContent = isLead ? 'Master' : 'Admin'; };
+const label = () => { $('adminlink').lastChild.textContent = active ? 'Sign out' : 'Admin sign in'; $('leadlink').hidden = !(active && isLead); $('role').hidden = !active; $('role').textContent = isLead ? 'Master' : 'Admin'; $('account-role').hidden = !active; $('account-role').textContent = 'Signed in as ' + (isLead ? 'Master Admin' : 'Normal Admin'); };
 
 async function start() {
   token = read(sessionStorage) || read(localStorage);
