@@ -942,6 +942,12 @@
       "path": "sandbox/files/sample.png",
       "size": 2959,
       "added": "2026-12-20"
+     },
+     {
+      "name": "colors.toml",
+      "path": "sandbox/content/semester-4/bam-301-introduction-to-management/colors.toml",
+      "size": 627,
+      "added": "2027-01-01"
      }
     ]
    },
@@ -1179,5 +1185,5 @@
   }
  ],
  "trash": [],
- "rev": 1798719017503
+ "rev": 1798803540455
 }
