@@ -163,11 +163,11 @@ let art = ((Number(store('art') ?? -1) || 0) + 1) % ART.length;
 if (store('art') === null) art = 0;
 store('art', art);
 function picture() {
-  const img = el('img', { src: `assets/art/${art + 1}.svg`, alt: ART[art] });
+  const img = el('img', { src: `assets/art/${art + 1}.svg?v=2`, alt: ART[art] });
   let changed = false;
   img.onload = () => { if (changed) fade(img); };
   return el('button', { className: 'art', title: 'Show the next illustration', onclick: () => {
-    changed = true; art = (art + 1) % ART.length; store('art', art); img.src = `assets/art/${art + 1}.svg`; img.alt = ART[art];
+    changed = true; art = (art + 1) % ART.length; store('art', art); img.src = `assets/art/${art + 1}.svg?v=2`; img.alt = ART[art];
     img.onload = () => enter(img, { opacity: 0, transform: 'scale(.96)' });
   } }, img);
 }
