@@ -279,3 +279,6 @@ button.plain{min-height:44px;padding:0 16px;background:var(--e)}
 
 /* File type label beside a file name */
 .ftype{display:inline-block;margin-left:8px;padding:1px 6px;font-size:10px;font-style:normal;font-weight:600;letter-spacing:.04em;vertical-align:middle;white-space:nowrap;background:var(--e);color:var(--muted)}
+/* Naming files before upload */
+#dialog input{font-size:16px}
+#dialog label{overflow-wrap:anywhere}

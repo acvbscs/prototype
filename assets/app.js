@@ -52,7 +52,7 @@ let shownPage = null;
 function info(it, box) {
   if (box.dataset.id !== it.id) { box.dataset.id = it.id; enter(box, { opacity: .3 }); }
   if (box.dataset.id !== it.id) { if (box.dataset.id) fade(box); box.dataset.id = it.id; }
-  box.replaceChildren(el('div', { className: 'thumb' }, icon(it.folder)), el('h3', {}, ...fileLabel(it.name, it.folder)),
+  box.replaceChildren(el('div', { className: 'thumb' }, icon(it.folder)), el('h3', {}, ...fileLabel(it.name, it.folder, !it.folder && it.title)),
     el('p', { className: 'muted', textContent: `${it.info}. ${it.where}` }),
     el('button', { className: 'solid', textContent: it.folder ? 'Open folder' : 'Open preview', onclick: () => openItem(it) }),
     it.folder ? '' : el('a', { className: 'link', textContent: '▸ Download', href: it.path, download: it.name }));
@@ -75,7 +75,7 @@ function menu(it, button) {
   add(selected.has(it.id) ? 'Unselect' : 'Select', () => { selected.has(it.id) ? selected.delete(it.id) : (selected.add(it.id), fresh = it.id); render(); });
   add('Details', () => details(it));
   add('Copy link', () => copy(it));
-  if (navigator.share) add('Share', () => navigator.share({ title: it.name, url: location.href.split('#')[0] + '#' + it.id }).catch(() => {}));
+  if (navigator.share) add('Share', () => navigator.share({ title: (!it.folder && it.title) || it.name, url: location.href.split('#')[0] + '#' + it.id }).catch(() => {}));
   add(favs.includes(it.id) ? 'Remove from favorites' : 'Add to favorites', () => {
     favs = favs.includes(it.id) ? favs.filter(x => x !== it.id) : [...favs, it.id]; store('favs', favs); render();
   });
@@ -141,7 +141,7 @@ function list(items, empty, as = view) {
     el('div', { className: (as === 'grid' ? 'card' : 'row') + (selected.has(it.id) ? ' sel' : ''), onmouseenter: () => $('panel') && info(it, $('panel')), onfocusin: () => $('panel') && info(it, $('panel')) },
       selected.size ? selectBox(it) : null,
       el('button', { className: 'open', onclick: e => pressOpen(it, e) }, icon(it.folder),
-        el('span', {}, ...fileLabel(it.name, it.folder), el('small', { textContent: it.info }))),
+        el('span', {}, ...fileLabel(it.name, it.folder, !it.folder && it.title), el('small', { textContent: it.info }))),
       el('button', { className: 'more', textContent: '⋮', ariaLabel: 'Menu for ' + it.name,
         onclick: e => { e.stopPropagation(); menu(it, e.currentTarget); } }))));
 }
@@ -149,9 +149,10 @@ const toggle = () => el('div', { className: 'views' }, ...['list', 'grid'].map(v
   icon(false, v === 'list' ? 'M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1' : 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z'))));
 const picked = () => selected.size ? el('p', {}, el('span', { id: 'count', textContent: `${selected.size} selected. ZIP download comes in the next phase. ` }), el('button', { className: 'link', textContent: 'Clear', onclick: () => { selected.clear(); render(); } })) : '';
 // A file's name is shown without its extension; the type gets its own label.
-const fileLabel = (name, isFolder) => {
+const fileLabel = (name, isFolder, title) => {
   const dot = isFolder ? -1 : name.lastIndexOf('.');
-  return dot > 0 ? [name.slice(0, dot), el('em', { className: 'ftype', textContent: name.slice(dot + 1).toUpperCase() })] : [name];
+  const shown = title || (dot > 0 ? name.slice(0, dot) : name);
+  return dot > 0 ? [shown, el('em', { className: 'ftype', textContent: name.slice(dot + 1).toUpperCase() })] : [shown];
 };
 window.fileLabel = fileLabel;
 const head = (title, sub, side) => el('div', { className: 'head' }, el('div', {}, el('h1', {}, ...[title].flat()), el('p', { className: 'muted', textContent: sub })), side);
@@ -197,7 +198,7 @@ function results(q) {
   const words = q.toLowerCase().split(/\s+/).filter(Boolean);
   if (!words.length) return show(head('Search', 'Type a file name, course or course code, for example “linear pdf”.'));
   const all = folders().flatMap(d => [{ ...d, hay: [d.name, d.info, d.where] },
-    ...d.files.map(f => ({ ...fileItem(f, d.id, d.name), info: `${d.name}, ${size(f.size)}`, hay: [f.name, d.name, d.info, d.where] }))]);
+    ...d.files.map(f => ({ ...fileItem(f, d.id, d.name), info: `${d.name}, ${size(f.size)}`, hay: [f.name, f.title, d.name, d.info, d.where] }))]);
   const found = all.filter(i => words.every(w => i.hay.join(' ').toLowerCase().includes(w)));
   page('Search results', found.length === 1 ? '1 result' : `${found.length} results`, list(found.slice(0, 60), 'Nothing matches. Check the spelling or try the course code.'),
     found.length > 60 ? el('p', { className: 'muted', textContent: 'Showing the first 60. Add another word to narrow the list.' }) : null);
@@ -230,7 +231,7 @@ function render() {
     const files = dir.files.map(f => fileItem(f, dir.id, dir.name));
     const file = dir.id !== route && files.find(f => f.id === route);
     if (dir.id !== route && !file) return show(head('Not found', 'This file was moved or removed.'));
-    if (file) show(head(fileLabel(file.name), `${dir.name}, ${size(file.size)}`, el('div', { className: 'actions' }, el('a', { className: 'link', href: '#' + dir.id, textContent: '◂ Back' }), el('a', { className: 'solid', href: file.path, download: file.name, textContent: 'Download' }))),
+    if (file) show(head(fileLabel(file.name, false, file.title), `${dir.name}, ${size(file.size)}`, el('div', { className: 'actions' }, el('a', { className: 'link', href: '#' + dir.id, textContent: '◂ Back' }), el('a', { className: 'solid', href: file.path, download: file.name, textContent: 'Download' }))),
       el('div', { className: 'stage', textContent: 'Previews are added in the next phase. You can download this file now.' }));
     else {
       const shownItems = [...dir.subs, ...files];

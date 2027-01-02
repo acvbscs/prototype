@@ -100,6 +100,7 @@ function ask(title, note, fields, ok) {
   const rows = fields.map(f => {
     const input = f.options ? el('select', {}, ...f.options.map(([value, textContent]) => el('option', { value, textContent }))) : el('input', { autocomplete: 'off' });
     if (f.value) input.value = f.value;
+    if (f.placeholder) input.placeholder = f.placeholder;
     inputs[f.key] = input;
     return el('label', { textContent: f.label }, input);
   });
@@ -122,8 +123,15 @@ async function upload(list) {
   if (!target) return say('Choose a course folder first.');
   const big = files.find(f => f.size > LIMIT);
   if (big) return say(`${big.name} is over 50 MB. Nothing was uploaded.`);
+  // An optional title for the website. The file itself keeps its own name.
+  const stem = n => n.lastIndexOf('.') > 0 ? n.slice(0, n.lastIndexOf('.')) : n;
+  const typed = await ask(files.length === 1 ? 'Upload a file' : `Upload ${files.length} files`, 'Add a title to show on the website, or leave it empty to use the file name. The file is not renamed.',
+    files.map((f, i) => ({ key: 'n' + i, placeholder: stem(f.name), label: `Title for “${f.name}” (optional)` })), 'Upload');
+  if (!typed) return;
+  const names = files.map(f => clean(f.name));
+  const titles = files.map((f, i) => typed['n' + i] && typed['n' + i] !== stem(f.name) ? { title: typed['n' + i] } : {});
   let mode = 'keep';
-  if (files.some(f => target.files.some(x => x.name.toLowerCase() === clean(f.name).toLowerCase()))) {
+  if (names.some(n => target.files.some(x => x.name.toLowerCase() === n.toLowerCase()))) {
     const a = await ask('Some names already exist', 'Nothing is overwritten without your choice.', [{ key: 'mode', label: 'Choose', options: [['keep', 'Keep both'], ['replace', 'Replace the old file']] }], 'Continue');
     if (!a) return;
     mode = a.mode;
@@ -131,14 +139,15 @@ async function upload(list) {
   await commit(`Upload ${files.length} file(s)`, async (index, added) => {
     const t = folder(where, index);
     for (const [i, f] of files.entries()) {
-      say(`Uploading ${i + 1} of ${files.length}: ${f.name}`, true);
+      say(`Uploading ${i + 1} of ${files.length}: ${names[i]}`, true);
       const id = await blob(f);
-      let name = clean(f.name);
+      let name = names[i];
       const old = t.files.find(x => x.name.toLowerCase() === name.toLowerCase());
-      if (old && mode === 'replace') swap(index, t, old);
+      let kept = {};
+      if (old && mode === 'replace') { if (old.title) kept = { title: old.title }; swap(index, t, old); }
       else name = freeName(name, t.files);
       const path = freePath(index, t.dir, name);
-      t.files.push({ name, path, size: f.size, added: today() });
+      t.files.push({ name, ...kept, ...titles[i], path, size: f.size, added: today() });
       added[path] = id;
     }
   });
@@ -162,7 +171,7 @@ function replaceOne(file) {
       const name = ext(f.name) === ext(old.name) ? old.name : freeName(clean(f.name), t.files, old);
       swap(index, t, old);
       const path = freePath(index, t.dir, name);
-      t.files.push({ name, path, size: f.size, added: today() });
+      t.files.push({ name, ...(old.title && { title: old.title }), path, size: f.size, added: today() });
       added[path] = id;
     });
   };
@@ -197,16 +206,17 @@ function put(index, type, item, to) {
 }
 async function rename(ref) {
   const old = ref.id ? folder(ref.id).node.title : ref.name;
-  // Only the name is edited; the file keeps its extension so it still opens.
+  // Files have a website title and a file name. The extension stays so the file still opens.
   const ext = !ref.id && old.lastIndexOf('.') > 0 ? old.slice(old.lastIndexOf('.')) : '';
-  const shown = old.slice(0, old.length - ext.length);
-  const a = await ask('Rename', ext ? `The type stays ${ext.slice(1).toUpperCase()}.` : '', [{ key: 'name', label: 'New name', value: shown }], 'Save');
+  const shown = old.slice(0, old.length - ext.length), title = ref.id ? '' : find(ref, data).item.title || '';
+  const a = await ask('Rename', ext ? `The type stays ${ext.slice(1).toUpperCase()}.` : '', ref.id ? [{ key: 'name', label: 'Folder name', value: old }]
+    : [{ key: 'title', label: 'Title on the website (optional)', value: title, placeholder: shown }, { key: 'name', label: 'File name, used when downloading', value: shown }], 'Save');
   if (!a || !a.name) return;
   if (ext && !a.name.toLowerCase().endsWith(ext.toLowerCase())) a.name += ext;
-  if (a.name === old) return;
+  if (a.name === old && (ref.id || a.title === title)) return;
   await commit('Rename ' + old, index => {
     const { item, list } = find(ref, index), others = list.filter(x => x !== item);
-    if (!ref.id) item.name = freeName(clean(a.name), others);
+    if (!ref.id) { item.name = freeName(clean(a.name), others); if (a.title) item.title = a.title; else delete item.title; }
     else if (others.some(x => x.title.toLowerCase() === a.name.toLowerCase())) throw new Error('A folder with that name already exists.');
     else item.title = a.name;
   });
@@ -262,11 +272,11 @@ function lead(refresh) {
   if (!active || !isLead) return [el('h1', { textContent: 'Master Control is restricted' }), el('p', { textContent: 'Sign in with a token that has the Administration permission to open it.' })];
   const body = el('div'), name = id => places().find(p => p[0] === id)?.[1] || 'a removed folder';
   if (tab === 'Deleted') {
-    body.append(...[...data.trash].reverse().map(t => line(t.item.name ? fileLabel(t.item.name) : t.item.title, `${t.type}, from ${name(t.from)}, by ${t.by} on ${t.at}`,
+    body.append(...[...data.trash].reverse().map(t => line(t.item.name ? fileLabel(t.item.name, false, t.item.title) : t.item.title, `${t.type}, from ${name(t.from)}, by ${t.by} on ${t.at}`,
       button('Restore', () => restore(t.key), 'plain'), button('Delete for good', () => purge([t.key]), 'plain'))));
     body.append(data.trash.length ? button('Empty trash', () => purge(data.trash.map(t => t.key)), 'plain') : el('p', { textContent: 'The trash is empty.' }));
   } else if (tab === 'All files') {
-    const rows = folders().flatMap(f => f.files.map(x => line(fileLabel(x.name), f.label,
+    const rows = folders().flatMap(f => f.files.map(x => line(fileLabel(x.name, false, x.title), f.label,
       el('a', { className: 'link', href: `#${f.id}/${encodeURIComponent(x.name)}`, textContent: 'Open' }), button('Delete', () => remove([{ dir: f.id, name: x.name }]), 'plain'))));
     const filter = el('input', { type: 'search', placeholder: 'Filter files', className: 'lead-filter', oninput: () => rows.forEach(r => r.hidden = !r.textContent.toLowerCase().includes(filter.value.toLowerCase())) });
     body.append(filter, ...rows);
