@@ -282,3 +282,13 @@ button.plain{min-height:44px;padding:0 16px;background:var(--e)}
 /* Naming files before upload */
 #dialog input{font-size:16px}
 #dialog label{overflow-wrap:anywhere}
+/* Laptop: no band behind the search bar. It floats by itself, even after scrolling. */
+@media(min-width:901px){
+  header.searching{position:static;background:none}
+  header.searching #searchbar{position:fixed;z-index:4;top:26px;right:var(--side);width:min(600px,calc(100% - var(--side) * 2 - 340px))}
+}
+@media(min-width:901px){
+  /* No band behind search: the header scrolls with the page and only the search box floats. */
+  header.searching{position:relative;background:none}
+  header.searching #searchbar{position:fixed;top:26px;right:var(--side);z-index:4}
+}
