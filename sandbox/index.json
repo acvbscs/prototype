@@ -910,13 +910,6 @@
       "path": "sandbox/content/semester-4/eng-422-technical-and-business-writing/CLASS SCHEDULE.png",
       "size": 291563,
       "added": "2026-12-31"
-     },
-     {
-      "name": "BSCS-3rd_Semester-GCUF-Course-Outlines.pdf",
-      "title": "//////////////////////",
-      "path": "sandbox/content/semester-4/eng-422-technical-and-business-writing/BSCS-3rd_Semester-GCUF-Course-Outlines.pdf",
-      "size": 14323,
-      "added": "2027-01-02"
      }
     ]
    },
@@ -1191,6 +1184,21 @@
    "code": ""
   }
  ],
- "trash": [],
- "rev": 1798901082108
+ "trash": [
+  {
+   "key": "6c23169c-773e-42a5-a2a8-44f2f03093c3",
+   "type": "file",
+   "from": "s/4/eng-422-technical-and-business-writing",
+   "by": "acvbscs",
+   "at": "2027-01-02",
+   "item": {
+    "name": "BSCS-3rd_Semester-GCUF-Course-Outlines.pdf",
+    "title": "//////////////////////",
+    "path": "sandbox/content/semester-4/eng-422-technical-and-business-writing/BSCS-3rd_Semester-GCUF-Course-Outlines.pdf",
+    "size": 14323,
+    "added": "2027-01-02"
+   }
+  }
+ ],
+ "rev": 1798903374455
 }
