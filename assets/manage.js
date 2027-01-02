@@ -285,7 +285,7 @@ function lead(refresh) {
     api(`/commits?per_page=30&sha=${BRANCH}`).then(list => body.replaceChildren(...list.map(c => line(c.commit.message.split('\n')[0],
       `${c.author?.login || c.commit.author.name}, ${new Date(c.commit.author.date).toLocaleString('en-GB')}`)))).catch(e => body.textContent = e.message);
   } else {
-    body.append(el('p', { textContent: 'Make one fine-grained token per Normal Admin, named after them, with Contents: Read and write only. Delete that token to end their access.' }),
+    body.append(el('p', { textContent: 'Make one fine-grained token per admin, named after them, with Contents: Read and write only. Delete that token to end their access.' }),
       el('a', { className: 'solid', textContent: 'Manage tokens on GitHub', href: 'https://github.com/settings/personal-access-tokens', target: '_blank', rel: 'noopener' }));
   }
   return [el('h1', { textContent: 'Master Control' }), el('div', { className: 'tabs' }, ...['Deleted', 'All files', 'Activity', 'Admins'].map(t =>
@@ -295,7 +295,7 @@ function lead(refresh) {
 // ---- Admin actions on the normal website ----
 let active = false, isLead = false, user = '';
 const forget = () => { try { sessionStorage.removeItem('bscs:token'); localStorage.removeItem('bscs:token'); } catch {} };
-const label = () => { $('adminlink').lastChild.textContent = active ? 'Sign out' : 'Admin sign in'; $('leadlink').hidden = !(active && isLead); $('role').hidden = !active; $('role').textContent = isLead ? 'Master' : 'Admin'; $('account-role').hidden = !active; $('account-role').textContent = 'Signed in as ' + (isLead ? 'Master Admin' : 'Normal Admin'); };
+const label = () => { $('adminlink').lastChild.textContent = active ? 'Sign out' : 'Admin sign in'; $('leadlink').hidden = !(active && isLead); $('role').hidden = !active; $('role').textContent = 'Admin'; $('account-role').hidden = !active; $('account-role').textContent = 'Signed in as Admin'; };
 
 async function start() {
   token = read(sessionStorage) || read(localStorage);
@@ -308,7 +308,7 @@ async function start() {
     // The role comes from the token itself: only one with the Administration permission may list autolinks.
     isLead = await api('/autolinks').then(() => true, e => { if (e.status === 403 || e.status === 404) return false; throw e; });
     data = await loadIndex(await latest());
-    active = true; label(); Site.setData(data); say(`Signed in as ${isLead ? 'Master' : 'Normal'} Admin.`);
+    active = true; label(); Site.setData(data); say('Signed in as Admin.');
   } catch (e) {
     if (e.status === 401 || /cannot change/.test(e.message)) forget();
     say('Admin sign-in failed. ' + e.message, true);
