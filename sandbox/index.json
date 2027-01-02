@@ -814,7 +814,32 @@
      {
       "title": "DON'T OPEN",
       "code": "",
-      "files": [],
+      "files": [
+       {
+        "name": "01-mark.svg",
+        "path": "sandbox/content/semester-4/ccc-403-information-security/don-t-open/01-mark.svg.txt",
+        "size": 8444,
+        "added": "2027-01-03"
+       },
+       {
+        "name": "02a-lockup-horizontal.svg",
+        "path": "sandbox/content/semester-4/ccc-403-information-security/don-t-open/02a-lockup-horizontal.svg.txt",
+        "size": 9038,
+        "added": "2027-01-03"
+       },
+       {
+        "name": "04a-mark-charcoal-on-bone.svg",
+        "path": "sandbox/content/semester-4/ccc-403-information-security/don-t-open/04a-mark-charcoal-on-bone.svg.txt",
+        "size": 8219,
+        "added": "2027-01-03"
+       },
+       {
+        "name": "04d-lockup-single-color.svg",
+        "path": "sandbox/content/semester-4/ccc-403-information-security/don-t-open/04d-lockup-single-color.svg.txt",
+        "size": 8892,
+        "added": "2027-01-03"
+       }
+      ],
       "folder": "don-t-open"
      }
     ]
@@ -1193,5 +1218,5 @@
   }
  ],
  "trash": [],
- "rev": 1798918356614
+ "rev": 1798918385650
 }
